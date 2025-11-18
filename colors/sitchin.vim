@@ -26,7 +26,7 @@ hi ColorColumn      guibg=#1a1a1a ctermbg=234
 hi NonText          guifg=#2c3032 guibg=#2c3032 ctermfg=233 ctermbg=none gui=none cterm=none
 
 " Visual selection
-hi Visual           guibg=#9529F4 ctermbg=129
+hi Visual           guibg=#b30487 ctermbg=129
 hi VisualNOS        guibg=#9529F4 ctermbg=129
 
 " Search
@@ -171,125 +171,177 @@ if has('nvim')
   " ------------------------------
   " VARIABLES
   " ------------------------------
-  hi! link @variable                Identifier
-  hi! link @variable.parameter      Identifier
-  hi! link @variable.member         Identifier
-  hi! link @parameter               Identifier
-  hi! link @property                Identifier
-  hi! link @field                   Identifier
+  hi! link @variable                        Identifier
+  hi! link @variable.parameter              Identifier
+  hi! link @variable.member                 Identifier
+  hi! link @variable.builtin                Identifier
+  hi! link @parameter                       Identifier
+  hi! link @property                        Identifier
+  hi! link @field                           Identifier
 
   " ------------------------------
   " FUNCTIONS / METHODS
   " ------------------------------
-  hi! link @function                Function
-  hi! link @function.call           Function
-  hi! link @function.method         Function
-  hi! link @method                  Function
-  hi! link @method.call             Function
-  hi! link @constructor             Function
+  hi! link @function                        Function
+  hi! link @function.call                   Function
+  hi! link @function.builtin                Function
+  hi! link @function.macro                  Function
+  hi! link @constructor                     Function
+  hi! link @method                          Function
+  hi! link @method.call                     Function
 
   " ------------------------------
   " TYPES
   " ------------------------------
-  hi! link @type                    Type
-  hi! link @type.builtin            Type
-  hi! link @type.definition         Type
-  hi! link @type.qualifier          Type
-  hi! link @type.alias              Type
-  hi! link @type.struct             Type
+  hi! link @type                            Type
+  hi! link @type.builtin                    Type
+  hi! link @type.definition                 Type
+  hi! link @type.qualifier                  Keyword
+  hi! link @type.enum                       Type
+  hi! link @type.interface                  Type
+  hi! link @type.struct                     Type
+  hi! link @type.union                      Type
+  hi! link @type.parameter                  Type
+  hi! link @type.alias                      Type
 
   " ------------------------------
   " CONSTANTS
   " ------------------------------
-  hi! link @constant                Constant
-  hi! link @constant.builtin        Constant
-  hi! link @constant.macro          Constant
+  hi! link @constant                        Constant
+  hi! link @constant.builtin                Constant
+  hi! link @constant.macro                  Constant
+  hi! link @enumMember                      Constant
 
   " ------------------------------
   " PRIMITIVES
   " ------------------------------
-  hi! link @string                  Constant
-  hi! link @string.regex            Constant
-  hi! link @character               Constant
-  hi! link @boolean                 Boolean
-  hi! link @number                  Number
-  hi! link @float                   Float
+  hi! link @string                          Constant
+  hi! link @string.regex                    Constant
+  hi! link @string.escape                   Constant
+  hi! link @string.special                  Constant
+  hi! link @character                       Constant
+  hi! link @boolean                         Boolean
+  hi! link @number                          Number
+  hi! link @float                           Float
 
   " ------------------------------
   " KEYWORDS
   " ------------------------------
-  hi! link @keyword                 Keyword
-  hi! link @keyword.function        Keyword
-  hi! link @keyword.return          Keyword
-  hi! link @keyword.operator        Operator
-  hi! link @keyword.modifier        Keyword
-  hi! link @keyword.repeat          Keyword
-  hi! link @keyword.conditional     Keyword
+  hi! link @keyword                         Keyword
+  hi! link @keyword.function                Keyword
+  hi! link @keyword.operator                Operator
+  hi! link @keyword.modifier                Keyword
+  hi! link @keyword.return                  Keyword
+  hi! link @keyword.repeat                  Keyword
+  hi! link @keyword.conditional             Keyword
+  hi! link @keyword.import                  Keyword
+  hi! link @keyword.export                  Keyword
+  hi! link @keyword.coroutine               Keyword
+
+  " ------------------------------
+  " ATTRIBUTES / DECORATORS
+  " ------------------------------
+  hi! link @attribute                       Identifier
+  hi! link @decorator                       Identifier
 
   " ------------------------------
   " OPERATORS & SYMBOLS
   " ------------------------------
-  hi! link @operator                Operator
-  hi! link @punctuation.delimiter   Delimiter
-  hi! link @punctuation.bracket     Delimiter
-  hi! link @punctuation.special     Special
+  hi! link @operator                        Operator
+  hi! link @punctuation.delimiter           Delimiter
+  hi! link @punctuation.bracket             Delimiter
+  hi! link @punctuation.special             Special
 
   " ------------------------------
   " COMMENTS
   " ------------------------------
-  hi! link @comment                 Comment
+  hi! link @comment                         Comment
+  hi! link @comment.documentation           Comment
 
   " ------------------------------
-  " NAMESPACES / MODULES (Go fix)
+  " NAMESPACES / MODULES
   " ------------------------------
-  hi! link @namespace               Identifier   " for Treesitter
-  hi! link @module                  Identifier
+  hi! link @namespace                       Identifier
+  hi! link @module                          Identifier
 
-  " =============================================================================
-  " LSP SEMANTIC TOKENS (gopls, rust-analyzer, tsserver, etc.)
-  " =============================================================================
+  " ------------------------------
+  " TAGS (HTML/JSX)
+  " ------------------------------
+  hi! link @tag                             Type
+  hi! link @tag.attribute                   Identifier
+  hi! link @tag.delimiter                   Delimiter
 
-  " Functions
-  hi! link @lsp.type.function       Function
-  hi! link @lsp.type.method         Function
-  hi! link @lsp.type.constructor    Function
+  " ------------------------------
+  " MARKUP (Markdown etc.)
+  " ------------------------------
+  hi! link @markup.heading                  Type
+  hi! link @markup.italic                   Special
+  hi! link @markup.bold                     Special
+  hi! link @markup.link                     Identifier
+  hi! link @markup.quote                    Comment
+  hi! link @markup.raw                      Constant
 
-  " Types
-  hi! link @lsp.type.class          Type
-  hi! link @lsp.type.interface      Type
-  hi! link @lsp.type.enum           Type
-  hi! link @lsp.type.type           Type
-  hi! link @lsp.type.struct         Type
-  hi! link @lsp.type.typeParameter  Type
+  " ------------------------------
+  " DIAGNOSTICS
+  " ------------------------------
+  hi! link @diagnostic                      DiagnosticInfo
+  hi! link @diagnostic.error                DiagnosticError
+  hi! link @diagnostic.warn                 DiagnosticWarn
+  hi! link @diagnostic.info                 DiagnosticInfo
+  hi! link @diagnostic.hint                 DiagnosticHint
 
-  " Variables
-  hi! link @lsp.type.variable       Identifier
-  hi! link @lsp.type.parameter      Identifier
-  hi! link @lsp.type.property       Identifier
-  hi! link @lsp.type.enumMember     Constant
+  " ============================================================================
+  " LSP SEMANTIC TOKENS
+  " ============================================================================
 
-  " Go-specific & general package/namespace support
-  hi! link @lsp.type.package        Identifier
-  hi! link @lsp.type.namespace      Identifier
+  " FUNCTIONS
+  hi! link @lsp.type.function               Function
+  hi! link @lsp.type.method                 Function
+  hi! link @lsp.type.constructor            Function
 
-  " Keywords & operators
-  hi! link @lsp.type.keyword        Keyword
-  hi! link @lsp.type.modifier       Keyword
-  hi! link @lsp.type.operator       Operator
+  " TYPES
+  hi! link @lsp.type.class                  Type
+  hi! link @lsp.type.interface              Type
+  hi! link @lsp.type.enum                   Type
+  hi! link @lsp.type.namespace              Identifier
+  hi! link @lsp.type.package                Identifier
+  hi! link @lsp.type.type                   Type
+  hi! link @lsp.type.struct                 Type
+  hi! link @lsp.type.typeParameter          Type
 
-  " Primitives
-  hi! link @lsp.type.string         Constant
-  hi! link @lsp.type.number         Number
-  hi! link @lsp.type.boolean        Boolean
-  hi! link @lsp.type.regexp         Constant
-  hi! link @lsp.type.comment        Comment
+  " VARIABLES
+  hi! link @lsp.type.variable               Identifier
+  hi! link @lsp.type.parameter              Identifier
+  hi! link @lsp.type.property               Identifier
+  hi! link @lsp.type.enumMember             Constant
 
-  " Modifiers (readonly, unused, deprecated, etc.)
-  hi! @lsp.mod.deprecated gui=strikethrough cterm=strikethrough
-  hi! @lsp.mod.unused     gui=underline      cterm=underline
+  " KEYWORDS
+  hi! link @lsp.type.keyword                Keyword
+  hi! link @lsp.type.modifier               Keyword
+  hi! link @lsp.type.operator               Operator
 
-  " Readonly members → same as readonly constants
-  hi! link @lsp.typemod.variable.readonly  Constant
-  hi! link @lsp.typemod.property.readonly  Constant
+  " PRIMITIVES
+  hi! link @lsp.type.string                 Constant
+  hi! link @lsp.type.number                 Number
+  hi! link @lsp.type.boolean                Boolean
+  hi! link @lsp.type.regexp                 Constant
+  hi! link @lsp.type.comment                Comment
+
+  " ------------------------------
+  " TYPEMODIFIERS (VERY IMPORTANT)
+  " ------------------------------
+  hi! link @lsp.typemod.function.call            Function
+  hi! link @lsp.typemod.method.call              Function
+
+  hi! link @lsp.typemod.variable.readonly        Constant
+  hi! link @lsp.typemod.property.readonly        Constant
+
+  hi! link @lsp.typemod.variable.static          Identifier
+  hi! link @lsp.typemod.variable.global          Identifier
+  hi! link @lsp.typemod.variable.mutable         Identifier
+  hi! link @lsp.typemod.variable.defaultLibrary  Constant
+
+  hi! link @lsp.mod.deprecated                   Comment
+  hi! link @lsp.mod.unused                       Comment
 
 endif
